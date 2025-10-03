@@ -18,12 +18,21 @@
         @vite(['resources/css/app.css', 'resources/js/app.js'])
 
         <style>
+            :root {
+                --primary: #2563eb; /* blue-600 */
+                --primary-light: #3b82f6; /* blue-500 */
+                --accent: #d1d5db; /* gray-300 */
+                --dark: #1f2937; /* gray-800 */
+                --shadow: rgba(37, 99, 235, 0.2);
+                --bg-gradient: linear-gradient(to right top, #eff6ff, #dbeafe, #bfdbfe);
+            }
+            body {
+                background-color: #f3f4f6; /* gray-100 */
+            }
             .auth-card {
-                background: rgba(255, 255, 255, 0.9);
-                backdrop-filter: blur(10px);
-                border-radius: 16px;
-                box-shadow: 0 8px 32px var(--shadow);
-                border: 1px solid rgba(159, 122, 234, 0.2);
+                background: white;
+                border-radius: 1rem; /* 16px */
+                box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
                 border-top: 4px solid var(--primary);
             }
             .auth-button {
@@ -33,22 +42,23 @@
                 font-weight: 600;
                 text-transform: uppercase;
                 letter-spacing: 0.5px;
+                border-radius: 0.5rem; /* 8px */
             }
             .auth-button:hover {
                 background: var(--primary-light);
                 transform: translateY(-2px);
-                box-shadow: 0 4px 12px rgba(107, 70, 193, 0.2);
+                box-shadow: 0 4px 12px var(--shadow);
             }
             .auth-input {
                 border: 2px solid var(--accent);
-                border-radius: 12px;
+                border-radius: 0.5rem; /* 8px */
                 padding: 0.75rem 1rem;
                 transition: all 0.3s ease;
-                background: rgba(255, 255, 255, 0.9);
+                background: #f9fafb; /* gray-50 */
             }
             .auth-input:focus {
                 border-color: var(--primary);
-                box-shadow: 0 0 0 4px var(--shadow);
+                box-shadow: 0 0 0 3px var(--shadow);
                 outline: none;
             }
             .auth-label {
@@ -56,27 +66,22 @@
                 font-weight: 500;
             }
             .auth-link {
-                color: #D98324;
+                color: var(--primary);
                 transition: all 0.2s ease;
+                font-weight: 500;
             }
             .auth-link:hover {
-                color: #c47520;
-            }
-            .pattern-bg {
-                background-color: #EFDCAB;
-                background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23d98324' fill-opacity='0.1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+                color: var(--primary-light);
+                text-decoration: underline;
             }
         </style>
     </head>
     <body class="font-sans text-gray-900 antialiased">
-        <div class="min-h-screen flex flex-col sm:justify-center items-center pt-6 sm:pt-0" style="background: var(--bg-gradient)">
-            <div class="flex items-center gap-6 transform hover:scale-105 transition-transform duration-300">
-                <a href="/">
-                    <img src="{{ asset('logo.png') }}" alt="Logo" class="w-24 drop-shadow-lg">
-                </a>
-                <div class="text-left">
-                    <h1 class="text-3xl font-bold text-primary leading-tight">Perpustakaan SMKN40</h1>
-                    <p class="text-base text-gray-600 mt-1">Manjur, Mandiri dan Jujur</p>
+        <div class="min-h-screen flex flex-col sm:justify-center items-center pt-6 sm:pt-0 bg-gray-100">
+            <div class="flex items-center gap-4 mb-6">
+                <div class="text-center">
+                    <h1 class="text-3xl font-bold text-primary">Perpustakaan</h1>
+                    <p class="text-base text-gray-600 mt-1"></p>
                 </div>
             </div>
 

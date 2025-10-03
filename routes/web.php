@@ -3,7 +3,7 @@
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\BookController;
-use App\Http\Controllers\KatalogController;
+use App\Http\Controllers\PerpusatakaanRPController;
 use App\Http\Controllers\PeminjamanController;
 use Illuminate\Support\Facades\Auth;
 use App\Http\Controllers\AdminController;
@@ -29,7 +29,7 @@ Route::get('/dashboard', function () {
         return redirect()->route('admin.dashboard');
     } else {
         // Siswa diarahkan ke katalog atau dashboard siswa
-        return redirect()->route('katalog');
+        return redirect()->route('PerpusatakaanRP');
     }
 })->middleware(['auth', 'verified'])->name('dashboard');
 
@@ -69,7 +69,7 @@ Route::middleware(['auth', 'isadmin'])->group(function () {
         ->name('admin.siswa');
 });
 
-Route::get('/katalog', [KatalogController::class, 'index'])->middleware('auth')->name('katalog');
+Route::get('/perpusatakaanrp', [PerpusatakaanRPController::class, 'index'])->middleware('auth')->name('PerpusatakaanRP');
 
 Route::middleware(['auth', 'isapproved'])->group(function () {
     Route::post('/pinjam/{book}', [PeminjamanController::class, 'store'])->name('pinjam');

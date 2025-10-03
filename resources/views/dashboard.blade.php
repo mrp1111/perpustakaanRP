@@ -39,8 +39,8 @@
                 </div>
             </a>
 
-            <!-- Card 3: Katalog -->
-            <a href="{{ route('katalog') }}" class="transform transition-all duration-300 hover:-translate-y-1">
+            <!-- Card 3: PerpusatakaanRP -->
+            <a href="{{ route('PerpusatakaanRP') }}" class="transform transition-all duration-300 hover:-translate-y-1">
                 <div class="bg-white rounded-xl shadow-lg h-full p-6 relative overflow-hidden group border border-purple-100">
                     <div class="absolute inset-0 bg-purple-50 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                     <div class="relative text-center">
@@ -70,7 +70,7 @@
                         </div>
                         <div>
                             <h6 class="text-lg font-semibold text-purple-900 mb-2">Pilih Buku</h6>
-                            <p class="text-gray-600">Cari buku yang kamu inginkan di katalog perpustakaan</p>
+                            <p class="text-gray-600">Cari buku yang kamu inginkan di PerpusatakaanRP perpustakaan</p>
                         </div>
                     </div>
                     <div class="flex items-start space-x-4">

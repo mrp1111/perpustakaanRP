@@ -3,7 +3,7 @@
     <div class="container py-4">
         <div class="d-flex justify-content-between align-items-center mb-4">
             <div class="d-flex align-items-center gap-2">
-                <a href="{{ route('katalog') }}" class="btn btn-secondary text-sm flex items-center gap-2 hover:bg-light">
+                <a href="{{ route('PerpusatakaanRP') }}" class="btn btn-secondary text-sm flex items-center gap-2 hover:bg-light">
                     <i class="fas fa-arrow-left"></i>
                     <span>Kembali</span>
                 </a>

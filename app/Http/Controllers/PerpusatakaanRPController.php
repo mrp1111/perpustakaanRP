@@ -6,7 +6,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\Book;
 
-class KatalogController extends Controller
+class PerpusatakaanRPController extends Controller
 {
     public function index(Request $request)
     {
@@ -17,6 +17,6 @@ class KatalogController extends Controller
                   ->orWhere('kategori', 'like', '%'.$request->search.'%');
         }
         $books = $query->get();
-        return view('katalog.index', compact('books'));
+        return view('PerpusatakaanRP.index', compact('books'));
     }
 }

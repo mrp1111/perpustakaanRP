@@ -1,121 +1,117 @@
 <x-app-layout>
-
-
-    {{-- Seluruh isi dashboard di sini --}}
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <h1 class="text-3xl font-bold text-purple-900 dark:text-purple-100 mb-8">Dashboard Admin</h1>
-        
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            <!-- Total Buku -->
-            <a href="{{ route('books.index') }}" class="transform transition-all duration-300 hover:-translate-y-1">
-                <div class="bg-gradient-to-br from-purple-600 to-purple-700 rounded-xl shadow-lg p-6 relative overflow-hidden group">
-                    <div class="absolute inset-0 bg-black opacity-0 group-hover:opacity-5 transition-opacity duration-300"></div>
-                    <div class="relative">
-                        <div class="flex items-center justify-between mb-4">
-                            <div class="p-3 bg-white/10 rounded-lg">
-                                <i class="fas fa-book text-2xl text-white"></i>
-                            </div>
-                            <span class="text-4xl font-bold text-white">{{ $totalBuku }}</span>
+    <div class="bg-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="flex justify-between items-center mb-8">
+                <h1 class="text-3xl font-bold text-gray-800">Dashboard Admin</h1>
+                <span class="text-sm text-gray-500">{{ \Carbon\Carbon::now()->isoFormat('dddd, D MMMM YYYY') }}</span>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Total Buku -->
+                <a href="{{ route('books.index') }}" class="bg-white border border-gray-200 rounded-xl shadow-sm hover:shadow-lg transition-all duration-300 p-6 group">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <h5 class="text-sm font-semibold text-gray-500 uppercase tracking-wider">Total Buku</h5>
+                            <span class="text-4xl font-bold text-gray-800">{{ $totalBuku }}</span>
                         </div>
-                        <h5 class="text-sm font-semibold text-white/90 uppercase tracking-wider">Total Buku</h5>
-                    </div>
-                </div>
-            </a>
-
-            <!-- Peminjaman Aktif -->
-            <a href="{{ route('admin.peminjaman.aktif') }}" class="transform transition-all duration-300 hover:-translate-y-1">
-                <div class="bg-gradient-to-br from-blue-500 to-blue-600 rounded-xl shadow-lg p-6 relative overflow-hidden group">
-                    <div class="absolute inset-0 bg-black opacity-0 group-hover:opacity-5 transition-opacity duration-300"></div>
-                    <div class="relative">
-                        <div class="flex items-center justify-between mb-4">
-                            <div class="p-3 bg-white/10 rounded-lg">
-                                <i class="fas fa-clock text-2xl text-white"></i>
-                            </div>
-                            <span class="text-4xl font-bold text-white">{{ $totalPeminjaman }}</span>
+                        <div class="p-3 bg-blue-100 rounded-lg">
+                            <i class="fas fa-book text-2xl text-blue-600"></i>
                         </div>
-                        <h5 class="text-sm font-semibold text-white/90 uppercase tracking-wider">Peminjaman Aktif</h5>
                     </div>
-                </div>
-            </a>
+                </a>
 
-            <!-- Terlambat -->
-            <a href="{{ route('admin.peminjaman.terlambat') }}" class="transform transition-all duration-300 hover:-translate-y-1">
-                <div class="bg-gradient-to-br from-red-500 to-red-600 rounded-xl shadow-lg p-6 relative overflow-hidden group">
-                    <div class="absolute inset-0 bg-black opacity-0 group-hover:opacity-5 transition-opacity duration-300"></div>
-                    <div class="relative">
-                        <div class="flex items-center justify-between mb-4">
-                            <div class="p-3 bg-white/10 rounded-lg">
-                                <i class="fas fa-exclamation-triangle text-2xl text-white"></i>
-                            </div>
-                            <span class="text-4xl font-bold text-white">{{ $totalTerlambat }}</span>
+                <!-- Peminjaman Aktif -->
+                <a href="{{ route('admin.peminjaman.aktif') }}" class="bg-white border border-gray-200 rounded-xl shadow-sm hover:shadow-lg transition-all duration-300 p-6 group">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <h5 class="text-sm font-semibold text-gray-500 uppercase tracking-wider">Peminjaman Aktif</h5>
+                            <span class="text-4xl font-bold text-gray-800">{{ $totalPeminjaman }}</span>
                         </div>
-                        <h5 class="text-sm font-semibold text-white/90 uppercase tracking-wider">Terlambat</h5>
-                    </div>
-                </div>
-            </a>
-
-            <!-- Total Siswa -->
-            <a href="{{ route('admin.siswa') }}" class="transform transition-all duration-300 hover:-translate-y-1">
-                <div class="bg-gradient-to-br from-green-500 to-green-600 rounded-xl shadow-lg p-6 relative overflow-hidden group">
-                    <div class="absolute inset-0 bg-black opacity-0 group-hover:opacity-5 transition-opacity duration-300"></div>
-                    <div class="relative">
-                        <div class="flex items-center justify-between mb-4">
-                            <div class="p-3 bg-white/10 rounded-lg">
-                                <i class="fas fa-users text-2xl text-white"></i>
-                            </div>
-                            <span class="text-4xl font-bold text-white">{{ $totalUser }}</span>
+                        <div class="p-3 bg-green-100 rounded-lg">
+                            <i class="fas fa-clock text-2xl text-green-600"></i>
                         </div>
-                        <h5 class="text-sm font-semibold text-white/90 uppercase tracking-wider">Total Siswa</h5>
                     </div>
-                </div>
-            </a>
-        </div>
+                </a>
 
-        <div class="mt-8 p-6 bg-white rounded-2xl shadow-lg border border-purple-100">
-            <h4 class="text-2xl font-bold text-purple-900 mb-4">Selamat datang di Dashboard Admin Perpustakaan SMK 40!</h4>
-            <p class="text-gray-600 mb-6">Gunakan menu di atas untuk mengelola buku, peminjaman, dan data siswa.</p>
-            <div class="flex flex-wrap gap-4">
-                <a href="{{ route('admin.riwayat.peminjaman') }}" class="inline-flex items-center px-4 py-2 bg-gradient-to-r from-purple-600 to-purple-700 text-white rounded-lg hover:from-purple-700 hover:to-purple-800 transition-all duration-300 shadow-md hover:shadow-lg">
-                    <i class="fas fa-history mr-2"></i>
-                    <span>Riwayat Peminjaman</span>
+                <!-- Terlambat -->
+                <a href="{{ route('admin.peminjaman.terlambat') }}" class="bg-white border border-gray-200 rounded-xl shadow-sm hover:shadow-lg transition-all duration-300 p-6 group">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <h5 class="text-sm font-semibold text-gray-500 uppercase tracking-wider">Terlambat</h5>
+                            <span class="text-4xl font-bold text-gray-800">{{ $totalTerlambat }}</span>
+                        </div>
+                        <div class="p-3 bg-red-100 rounded-lg">
+                            <i class="fas fa-exclamation-triangle text-2xl text-red-600"></i>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Total Siswa -->
+                <a href="{{ route('admin.siswa') }}" class="bg-white border border-gray-200 rounded-xl shadow-sm hover:shadow-lg transition-all duration-300 p-6 group">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <h5 class="text-sm font-semibold text-gray-500 uppercase tracking-wider">Total Siswa</h5>
+                            <span class="text-4xl font-bold text-gray-800">{{ $totalUser }}</span>
+                        </div>
+                        <div class="p-3 bg-indigo-100 rounded-lg">
+                            <i class="fas fa-users text-2xl text-indigo-600"></i>
+                        </div>
+                    </div>
                 </a>
             </div>
-        </div>
 
-        <!-- Statistik Diagram -->
-        <div class="mt-8 p-6 bg-white rounded-2xl shadow-lg border border-purple-100">
-            <h3 class="text-2xl font-bold text-purple-900 mb-6 flex items-center">
-                <i class="fas fa-chart-line mr-3"></i>
-                Statistik Peminjaman per Bulan
-            </h3>
-            <div class="relative" style="height: 400px;">
-                <canvas id="peminjamanChart"></canvas>
+            <div class="mt-8 grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Welcome & Quick Actions -->
+                <div class="lg:col-span-1 bg-white p-6 rounded-2xl shadow-sm border border-gray-200">
+                    <h4 class="text-xl font-bold text-gray-800 mb-2">Selamat Datang, Admin!</h4>
+                    <p class="text-gray-600 mb-6">Gunakan menu di bawah untuk akses cepat ke fitur-fitur penting.</p>
+                    <div class="flex flex-col gap-3">
+                        <a href="{{ route('admin.riwayat.peminjaman') }}" class="w-full text-left inline-flex items-center px-4 py-3 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-all duration-300 font-medium">
+                            <i class="fas fa-history w-6 text-center mr-2"></i>
+                            <span>Riwayat Peminjaman</span>
+                        </a>
+                        <a href="{{ route('admin.siswa.menunggu') }}" class="w-full text-left inline-flex items-center px-4 py-3 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-all duration-300 font-medium">
+                            <i class="fas fa-user-clock w-6 text-center mr-2"></i>
+                            <span>Persetujuan Siswa</span>
+                        </a>
+                        <a href="{{ route('books.create') }}" class="w-full text-left inline-flex items-center px-4 py-3 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-all duration-300 font-medium">
+                            <i class="fas fa-plus-circle w-6 text-center mr-2"></i>
+                            <span>Tambah Buku Baru</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Statistik Diagram -->
+                <div class="lg:col-span-2 bg-white p-6 rounded-2xl shadow-sm border border-gray-200">
+                    <h3 class="text-xl font-bold text-gray-800 mb-6 flex items-center">
+                        <i class="fas fa-chart-line mr-3 text-gray-600"></i>
+                        Statistik Peminjaman per Bulan
+                    </h3>
+                    <div class="relative" style="height: 300px;">
+                        <canvas id="peminjamanChart"></canvas>
+                    </div>
+                </div>
             </div>
         </div>
+    </div>
         
-        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-        <script>
-        // Siapkan data dari PHP
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
         const peminjamanData = @json($dataPeminjaman);
 
         const ctx = document.getElementById('peminjamanChart').getContext('2d');
         new Chart(ctx, {
-            type: 'line',
+            type: 'bar',
             data: {
                 labels: ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'],
                 datasets: [{
                     label: 'Jumlah Peminjaman',
                     data: peminjamanData,
-                    borderColor: 'rgba(107, 70, 193, 1)',
-                    backgroundColor: 'rgba(147, 51, 234, 0.05)',
+                    backgroundColor: 'rgba(59, 130, 246, 0.5)',
+                    borderColor: 'rgba(59, 130, 246, 1)',
                     borderWidth: 2,
-                    pointBackgroundColor: '#fff',
-                    pointBorderColor: 'rgba(107, 70, 193, 1)',
-                    pointBorderWidth: 2,
-                    pointRadius: 6,
-                    pointHoverRadius: 8,
-                    tension: 0.4,
-                    fill: true
+                    borderRadius: 4,
+                    hoverBackgroundColor: 'rgba(59, 130, 246, 0.7)'
                 }]
             },
             options: {
@@ -126,7 +122,7 @@
                         display: false 
                     },
                     tooltip: {
-                        backgroundColor: 'rgba(107, 70, 193, 0.9)',
+                        backgroundColor: '#1f2937',
                         titleColor: '#fff',
                         bodyColor: '#fff',
                         padding: 12,
@@ -138,15 +134,16 @@
                     y: {
                         beginAtZero: true,
                         grid: {
-                            color: 'rgba(107, 70, 193, 0.1)',
+                            color: '#e5e7eb',
                             drawBorder: false
                         },
                         ticks: {
-                            color: 'rgba(107, 70, 193, 0.8)',
+                            color: '#6b7280',
                             font: {
                                 family: "'Figtree', sans-serif",
                                 size: 12
-                            }
+                            },
+                            stepSize: 1
                         }
                     },
                     x: {
@@ -154,7 +151,7 @@
                             display: false
                         },
                         ticks: {
-                            color: 'rgba(107, 70, 193, 0.8)',
+                            color: '#6b7280',
                             font: {
                                 family: "'Figtree', sans-serif",
                                 size: 12
@@ -168,6 +165,6 @@
                 }
             }
         });
-        </script>
-    </div>
+    });
+    </script>
 </x-app-layout>

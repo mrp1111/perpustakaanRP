@@ -5,10 +5,7 @@
             <div class="flex items-center">
                 <!-- Custom Logo -->
                 <div class="shrink-0 flex items-center">
-                    <div class="p-2 mr-4">
-                        <img src="{{ asset('logo.png') }}" alt="Logo" class="h-12 w-auto" />
-                    </div>
-                    <span class="font-bold text-lg text-primary" style="letter-spacing:1px;">Perpustakaan SMKN 40 Jakarta</span>
+                    <span class="font-bold text-lg text-primary" style="letter-spacing:1px;">Perpustakaan</span>
                 </div>
                 <!-- Navigation Links -->
                 <div class="hidden space-x-6 sm:-my-px sm:ms-10 sm:flex items-center">

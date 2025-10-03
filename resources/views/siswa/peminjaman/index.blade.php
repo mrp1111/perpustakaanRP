@@ -3,7 +3,7 @@
     <div class="container py-4">
         <div class="flex justify-between items-center mb-6">
             <div class="flex items-center gap-4">
-                <a href="{{ route('katalog') }}" 
+                <a href="{{ route('PerpusatakaanRP') }}" 
                    class="inline-flex items-center px-4 py-2 bg-white border-2 border-purple-200 text-purple-700 rounded-xl hover:bg-purple-50 transition-all duration-300 font-medium shadow-sm hover:shadow group">
                     <i class="fas fa-arrow-left mr-2 group-hover:-translate-x-1 transition-transform duration-300"></i>
                     <span>Kembali</span>
@@ -24,7 +24,7 @@
                     <th style="width: 150px;" class="text-center">Tanggal Pinjam</th>
                     <th style="width: 150px;" class="text-center">Tanggal Kembali</th>
                     <th style="width: 150px;" class="text-center">Status</th>
-                    <th style="width: 200px;" class="text-center">No. Antrian</th>
+                    <th style="width: 200px;" class="text-center">No. Pesanan</th>
                 </tr>
             </thead>
             <tbody>
